@@ -19,6 +19,10 @@ MAX_CHARS = 200
 def validate(text):
     if not text.strip():
         raise ValueError("entry must not be empty")
+    if text != text.strip():
+        raise ValueError("entry must not have leading or trailing space")
+    if "five more minutes" not in text.lower():
+        raise ValueError("entry must ask for five more minutes")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
